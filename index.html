@@ -9,8 +9,8 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!--web--><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
 <meta property="og:title" content="Punch.ev Drive"><meta property="og:description" content="Drive a Punch.ev over a mountain road in your browser. Tilt to steer on a phone."><meta property="og:type" content="website"><meta property="og:url" content="https://jeremiahgodly.github.io/punch-ev-drive/"><meta property="og:image" content="https://jeremiahgodly.github.io/punch-ev-drive/og.jpg"><meta name="twitter:card" content="summary_large_image"><!--/web-->
-  <script type="module" crossorigin src="./assets/index-B6acnRnV.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/style-BXxxnguQ.css">
+  <script type="module" crossorigin src="./assets/index-BCvxq_gB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/style-D6cOSVi5.css">
 </head>
 <body>
 <div id="intro" hidden><video id="film" muted playsinline preload="auto" aria-label="Promo film"></video>
@@ -43,9 +43,11 @@
   <h1>Punch.ev Drive</h1>
   <p>An 8.7 km loop past a lake, up four hairpins and back down the ghat. Watch the battery: the climb costs energy, and regen earns part of it back on the way down. Driving earns money for upgrades, charging and repairs.</p>
   <div class="rows">
+    <span>Style</span><div class="seg" id="oLook"></div>
     <span>Time</span><div class="seg" id="oTime"></div>
     <span>Graphics</span><div class="seg" id="oQual"></div>
     <span>Options</span><div class="seg" id="oOpt"></div>
+    <span id="rFps" hidden>Frames per second</span><div class="seg" id="oFps" hidden></div>
     <span id="rTilt" hidden>Tilt steering</span><div class="seg" id="oTilt" hidden></div>
   </div>
   <div class="foot"><button id="go" disabled>Loading</button><button class="mod" type="button" disabled>Modify car</button><span class="purse">You have <b id="purse"></b></span><span id="stat">Starting</span></div>
