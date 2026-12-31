@@ -9,8 +9,8 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!--web--><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
 <meta property="og:title" content="Punch.ev Drive"><meta property="og:description" content="Drive a Punch.ev over a mountain road in your browser. Tilt to steer on a phone."><meta property="og:type" content="website"><meta property="og:url" content="https://jeremiahgodly.github.io/punch-ev-drive/"><meta property="og:image" content="https://jeremiahgodly.github.io/punch-ev-drive/og.jpg"><meta name="twitter:card" content="summary_large_image"><!--/web-->
-  <script type="module" crossorigin src="./assets/index-BCvxq_gB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/style-BAcKBSjA.css">
+  <script type="module" crossorigin src="./assets/index-Bl0K1PUm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/style-C9kHlot2.css">
 </head>
 <body>
 <div id="intro" hidden><video id="film" muted playsinline preload="auto" aria-label="Promo film"></video>
@@ -27,7 +27,10 @@
     <div class="ped"><span>Accelerator</span><div class="bar t"><i data-b="thr"></i></div><span>Brake</span><div class="bar b"><i data-b="brk"></i></div></div></div>
   <div class="pan" id="cash"><div class="c-top"><b id="cMoney"></b><button class="mod" type="button">Modify<kbd>B</kbd></button></div><div class="c-pay" id="cPay"></div>
     <div class="c-row"><span>Damage</span><div class="bar"><i id="cHurt"></i></div><b id="cDmg"></b></div><div class="c-row c-cap"><span>Boost</span><div class="bar"><i id="cCap"></i></div><b></b></div></div>
-  <div class="pan" id="chg" hidden><h3>Fast charging <b id="cPc"></b></h3><div class="bar"><i id="cBar"></i></div><div class="c-grid"><div><b id="cKw"></b>power</div><div><b id="cKwh"></b>units (kWh)</div><div><b id="cRate"></b>per unit</div><div><b id="cCost"></b>paid</div></div><p id="cHint"></p></div>
+  <div class="pan" id="chg" hidden><h3><span id="cWhat">Fast charging</span> <b id="cPc"></b></h3><div class="bar"><i id="cBar"></i></div><div class="c-grid"><div><b id="cKw"></b><span id="cKwL">power</span></div><div><b id="cKwh"></b>units (kWh)</div><div><b id="cRate"></b>per unit</div><div><b id="cCost"></b>paid</div></div><p id="cHint"></p></div>
+  <div class="pan" id="feed" hidden><i></i><span id="fWhat"></span><b id="fKw"></b><span id="fCost"></span></div>
+  <div class="pan" id="job" hidden><div class="j-top"><b id="jName"></b><span id="jLeft"></span><span id="jTime"></span></div><div class="j-cond"><span>Cargo</span><div class="bar"><i id="jBar"></i></div><b id="jCond"></b></div></div>
+  <button class="pan" id="hill" type="button" hidden aria-pressed="false" aria-label="Crawl mode"><canvas width="300" height="112"></canvas><span>Slope <b id="hPitch"></b></span><span>Lean <b id="hRoll"></b></span><em id="hCrawl"></em></button>
   <div id="tell"><span data-t="tc">Traction control</span><span data-t="abs">ABS</span><span data-t="esp">Stability</span><span data-t="hold">Auto hold</span><span data-t="low">Low battery</span></div>
   <div id="msg" role="status"></div>
 </div>
@@ -39,9 +42,15 @@
   <div class="g-list"></div>
   <div class="g-foot"><div class="g-figs"></div><div class="g-do"><span class="g-pick"></span><button class="g-buy" type="button" hidden></button></div></div>
 </div></div>
+<div id="jobs" hidden role="dialog" aria-label="Missions"><div class="g-panel">
+  <div class="g-head"><b class="g-money"></b><span>Haul gear to the summit</span><button class="g-done" type="button">Done</button></div>
+  <p class="j-note" role="status" hidden></p>
+  <div class="g-list"></div>
+  <div class="g-foot j-end"><button class="j-camp" type="button">Drive freely at base camp</button><button class="j-mod" type="button">Modify car</button></div>
+</div></div>
 <div id="menu"><div class="card">
   <h1>Punch.ev Drive</h1>
-  <p>An 8.7 km loop past a lake, up four hairpins and back down the ghat. Watch the battery: the climb costs energy, and regen earns part of it back on the way down. Driving earns money for upgrades, charging and repairs.</p>
+  <p>An 8.7 km loop past a lake, up four hairpins and back down the ghat. Watch the battery: the climb costs energy, and regen earns part of it back on the way down. Driving earns money for upgrades, charging and repairs. In the middle of the loop an off-road hill has three trails and paid missions: haul heavy gear to the summit.</p>
   <div class="rows">
     <span>Style</span><div class="seg" id="oLook"></div>
     <span>Time</span><div class="seg" id="oTime"></div>
@@ -50,11 +59,12 @@
     <span id="rFps" hidden>Frames per second</span><div class="seg" id="oFps" hidden></div>
     <span id="rTilt" hidden>Tilt steering</span><div class="seg" id="oTilt" hidden></div>
   </div>
-  <div class="foot"><button id="go" disabled>Loading</button><button class="mod" type="button" disabled>Modify car</button><span class="purse">You have <b id="purse"></b></span><span id="stat">Starting</span></div>
+  <div class="foot"><button id="go" disabled>Loading</button><button class="mod" type="button" disabled>Modify car</button><button class="mis" type="button" disabled>Missions</button><span class="purse">You have <b id="purse"></b></span><span id="stat">Starting</span></div>
   <details><summary>Controls</summary><div class="keys">
     <span><kbd>W</kbd> <kbd>&uarr;</kbd> accelerate</span><span><kbd>S</kbd> <kbd>&darr;</kbd> brake, hold for reverse</span><span><kbd>A</kbd> <kbd>D</kbd> steer</span><span><kbd>Space</kbd> full brake</span>
-    <span><kbd>E</kbd> Eco, City, Sport</span><span><kbd>[</kbd> <kbd>]</kbd> regen level 0 to 3</span><span><kbd>C</kbd> camera</span><span><kbd>V</kbd> slow motion</span><span><kbd>B</kbd> modify the car</span><span><kbd>L</kbd> headlights</span><span><kbd>K</kbd> air conditioning</span><span><kbd>R</kbd> back to the road</span><span><kbd>G</kbd> demo drive</span><span><kbd>T</kbd> trip computer</span><span><kbd>M</kbd> mute</span><span><kbd>H</kbd> hide dashboard</span><span><kbd>Esc</kbd> menu</span><span>Drag the mouse to look around</span><span>Gamepad also works</span></div><p class="keys-touch">Tilt the phone like a steering wheel. Right pedal goes, left pedal brakes, and holding the brake at a standstill reverses. Press higher on a pedal to push harder. Turn tilt off above to steer with a wheel on the screen instead. Drag the view to look around.</p></details>
-  <details><summary>About the numbers and credits</summary><p>95 kW, 154 Nm, 40 kWh LFP, 0 to 100 km/h in 9.0 s and regen levels 0 to 3 are published figures. Weight, gear ratio, pack voltage, drag and top speed are estimates. Upgrade figures and prices are made up for the game. Charging uses the time-of-day rates listed for public fast chargers in Kerala: ₹19.47 per unit from 9 am to 4 pm, ₹27.41 at other times, tax included. Fan-made simulation, not a Tata product. Built with <a href="https://github.com/mrdoob/three.js">three.js</a>, <a href="https://github.com/dimforge/rapier.js">Rapier</a>, <a href="https://github.com/jwagner/simplex-noise.js">simplex-noise</a>, <a href="https://github.com/dgreenheck/ez-tree">EZ-Tree</a>, <a href="https://github.com/zeux/meshoptimizer">meshoptimizer</a>, <a href="https://github.com/donmccurdy/glTF-Transform">glTF-Transform</a> and <a href="https://github.com/richardtallent/vite-plugin-singlefile">vite-plugin-singlefile</a>.<!--web--> <a href="./licenses.txt">Licences</a>.<!--/web--></p></details>
+    <span><kbd>E</kbd> Eco, City, Sport</span><span><kbd>[</kbd> <kbd>]</kbd> regen level 0 to 3</span><span><kbd>C</kbd> camera</span><span><kbd>V</kbd> slow motion</span><span><kbd>B</kbd> modify the car</span><span><kbd>J</kbd> missions</span><span><kbd>X</kbd> crawl mode off-road</span><span><kbd>L</kbd> headlights</span><span><kbd>K</kbd> air conditioning</span><span><kbd>R</kbd> back to the road</span><span><kbd>G</kbd> demo drive</span><span><kbd>T</kbd> trip computer</span><span><kbd>M</kbd> mute</span><span><kbd>H</kbd> hide dashboard</span><span><kbd>Esc</kbd> menu</span><span>Drag the mouse to look around</span><span>Gamepad also works</span></div><p class="keys-touch">Tilt the phone like a steering wheel. Right pedal goes, left pedal brakes, and holding the brake at a standstill reverses. Press higher on a pedal to push harder. Turn tilt off above to steer with a wheel on the screen instead. Drag the view to look around. Off-road, tap the axle panel for crawl mode.</p></details>
+  <details><summary>Ways to charge</summary><p><b>Green lay-by:</b> park to fast charge at up to 60 kW. <b>Amber lay-by:</b> park on the bay, nose forward, and a robot arm changes the battery through a hatch on the left. It takes 12 seconds and costs the missing energy plus ₹99. <b>Violet coils in the left lane:</b> charge any car that drives over them, up to 30 kW. <b>Overhead line:</b> up to 150 kW while driving. It needs the roof pantograph (Modify, Power, ₹9,500), which unfolds by itself. A roof rack or cargo blocks it.</p></details>
+  <details><summary>About the numbers and credits</summary><p>95 kW, 154 Nm, 40 kWh LFP, 0 to 100 km/h in 9.0 s and regen levels 0 to 3 are published figures. Weight, gear ratio, pack voltage, drag and top speed are estimates. Upgrade figures and prices are made up for the game, and so are the overhead line, the charging road and the swap station. Charging uses the time-of-day rates listed for public fast chargers in Kerala: ₹19.47 per unit from 9 am to 4 pm, ₹27.41 at other times, tax included. Fan-made simulation, not a Tata product. Built with <a href="https://github.com/mrdoob/three.js">three.js</a>, <a href="https://github.com/dimforge/rapier.js">Rapier</a>, <a href="https://github.com/jwagner/simplex-noise.js">simplex-noise</a>, <a href="https://github.com/dgreenheck/ez-tree">EZ-Tree</a>, <a href="https://github.com/zeux/meshoptimizer">meshoptimizer</a>, <a href="https://github.com/donmccurdy/glTF-Transform">glTF-Transform</a> and <a href="https://github.com/richardtallent/vite-plugin-singlefile">vite-plugin-singlefile</a>.<!--web--> <a href="./licenses.txt">Licences</a>.<!--/web--></p></details>
   <p class="credit">3D model based on 'Tata Punch' by RahulD on Sketchfab (<a href="https://sketchfab.com/3d-models/tata-punch-1a85da7678ba4f708cfbee0d9303c5d7" target="_blank" rel="noopener">https://sketchfab.com/3d-models/tata-punch-1a85da7678ba4f708cfbee0d9303c5d7</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Reshaped in Blender from an older Tata Punch.</p>
 </div></div>
 </body>
