@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Punch.ev Drive</title>
+<meta name="description" content="Drive a Punch.ev over a mountain road in your browser. Real physics, regen braking, live battery figures. Tilt to steer on a phone. Fan-made.">
+<meta name="theme-color" content="#0b1013">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!--web--><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
+<meta property="og:title" content="Punch.ev Drive"><meta property="og:description" content="Drive a Punch.ev over a mountain road in your browser. Tilt to steer on a phone."><meta property="og:type" content="website"><meta property="og:url" content="https://jeremiahgodly.github.io/punch-ev-drive/"><meta property="og:image" content="https://jeremiahgodly.github.io/punch-ev-drive/og.jpg"><meta name="twitter:card" content="summary_large_image"><!--/web-->
+  <script type="module" crossorigin src="./assets/index-DP3PeCVL.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/style-snW5NoqB.css">
+</head>
+<body>
+<div id="intro" hidden><video id="film" muted playsinline preload="auto" aria-label="Promo film"></video>
+  <div id="ibar"><button id="snd" type="button">Turn on sound</button><button id="skip" type="button" disabled><i></i><span>Loading</span></button></div></div>
+<canvas id="view" aria-label="Driving view"></canvas>
+<div id="hud" aria-hidden="true">
+  <div class="pan" id="map"><canvas width="300" height="300"></canvas><span></span></div>
+  <div class="pan" id="bat"><h3>Battery <b data-k="soc">--</b></h3><div class="bar"><i data-b="soc"></i></div>
+    <dl><dt>Range</dt><dd data-k="range"></dd><dt>Energy left</dt><dd data-k="left"></dd><dt>Voltage</dt><dd data-k="volts"></dd><dt>Current</dt><dd data-k="amps"></dd><dt class="x">Pack temperature</dt><dd class="x" data-k="packT"></dd><dt>Used</dt><dd data-k="used"></dd><dt>Recovered</dt><dd data-k="rec"></dd><dt>Average use</dt><dd data-k="avg"></dd></dl></div>
+  <div class="pan" id="mid"><div id="pw"><span>Regen</span><b data-k="watts">0 W</b><span>Power</span></div><div id="gauge"><i id="gR" data-b="regen"></i><i id="gD" data-b="drive"></i><u></u></div><div class="scale"><span>60 kW</span><span>0</span><span>100 kW</span></div>
+    <div id="spd"><div class="side"><b data-k="mode">City</b>drive mode</div><div class="n"><span data-k="speed">0</span><small><span data-k="gear">D</span> &middot; km/h</small></div><div class="side"><b data-k="regenN">2</b>regen level<div class="ticks"><i></i><i></i><i></i></div></div></div></div>
+  <div class="pan" id="mot"><h3>Motor <b data-k="shaft">0 kW</b></h3>
+    <dl><dt>Torque</dt><dd data-k="nm"></dd><dt>Speed</dt><dd data-k="rpm"></dd><dt>Efficiency</dt><dd data-k="eff"></dd><dt class="x">Motor temperature</dt><dd class="x" data-k="motorT"></dd><dt>Regen braking</dt><dd data-k="rkw"></dd><dt>Friction brakes</dt><dd data-k="fkw"></dd><dt class="x">Climate and 12 V</dt><dd class="x" data-k="aux"></dd></dl>
+    <div class="ped"><span>Accelerator</span><div class="bar t"><i data-b="thr"></i></div><span>Brake</span><div class="bar b"><i data-b="brk"></i></div></div></div>
+  <div id="tell"><span data-t="tc">Traction control</span><span data-t="abs">ABS</span><span data-t="esp">Stability</span><span data-t="hold">Auto hold</span><span data-t="low">Low battery</span></div>
+  <div id="msg" role="status"></div>
+</div>
+<div id="ui"></div>
+<div id="menu"><div class="card">
+  <h1>Punch.ev Drive</h1>
+  <p>An 8.7 km loop past a lake, up four hairpins and back down the ghat. Watch the battery: the climb costs energy, and regen earns part of it back on the way down.</p>
+  <div class="rows">
+    <span>Time</span><div class="seg" id="oTime"></div>
+    <span>Graphics</span><div class="seg" id="oQual"></div>
+    <span>Paint</span><div class="seg" id="oPaint"></div>
+    <span>Options</span><div class="seg" id="oOpt"></div>
+    <span id="rTilt" hidden>Tilt steering</span><div class="seg" id="oTilt" hidden></div>
+  </div>
+  <div class="foot"><button id="go" disabled>Loading</button><span id="stat">Starting</span></div>
+  <details><summary>Controls</summary><div class="keys">
+    <span><kbd>W</kbd> <kbd>&uarr;</kbd> accelerate</span><span><kbd>S</kbd> <kbd>&darr;</kbd> brake, hold for reverse</span><span><kbd>A</kbd> <kbd>D</kbd> steer</span><span><kbd>Space</kbd> full brake</span>
+    <span><kbd>E</kbd> Eco, City, Sport</span><span><kbd>[</kbd> <kbd>]</kbd> regen level 0 to 3</span><span><kbd>C</kbd> camera</span><span><kbd>V</kbd> slow motion</span><span><kbd>L</kbd> headlights</span><span><kbd>K</kbd> air conditioning</span><span><kbd>R</kbd> back to the road</span><span><kbd>G</kbd> demo drive</span><span><kbd>T</kbd> trip computer</span><span><kbd>M</kbd> mute</span><span><kbd>H</kbd> hide dashboard</span><span><kbd>Esc</kbd> menu</span><span>Drag the mouse to look around</span><span>Gamepad also works</span></div><p class="keys-touch">Tilt the phone like a steering wheel. Right pedal goes, left pedal brakes, and holding the brake at a standstill reverses. Press higher on a pedal to push harder. Turn tilt off above to steer with a wheel on the screen instead. Drag the view to look around.</p></details>
+  <details><summary>About the numbers and credits</summary><p>95 kW, 154 Nm, 40 kWh LFP, 0 to 100 km/h in 9.0 s and regen levels 0 to 3 are published figures. Weight, gear ratio, pack voltage, drag and top speed are estimates. Fan-made simulation, not a Tata product. Built with <a href="https://github.com/mrdoob/three.js">three.js</a>, <a href="https://github.com/dimforge/rapier.js">Rapier</a>, <a href="https://github.com/jwagner/simplex-noise.js">simplex-noise</a>, <a href="https://github.com/dgreenheck/ez-tree">EZ-Tree</a>, <a href="https://github.com/zeux/meshoptimizer">meshoptimizer</a>, <a href="https://github.com/donmccurdy/glTF-Transform">glTF-Transform</a> and <a href="https://github.com/richardtallent/vite-plugin-singlefile">vite-plugin-singlefile</a>.<!--web--> <a href="./licenses.txt">Licences</a>.<!--/web--></p></details>
+</div></div>
+</body>
+</html>
