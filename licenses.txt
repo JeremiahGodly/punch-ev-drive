@@ -1,6 +1,18 @@
 Punch.ev Drive uses these projects. Their licences follow.
 
 ======================================================================
+Tata Punch (3D car model)
+======================================================================
+3D model based on 'Tata Punch' by RahulD on Sketchfab
+(https://sketchfab.com/3d-models/tata-punch-1a85da7678ba4f708cfbee0d9303c5d7),
+licensed under CC BY 4.0. Reshaped in Blender from an older Tata Punch.
+
+Licence: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Changes: reshaped into the Punch.ev, recoloured, simplified and compressed.
+
+======================================================================
 three
 ======================================================================
 The MIT License
