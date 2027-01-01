@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jeremiahgodly.github.io/punch-ev-drive/sitemap.xml
