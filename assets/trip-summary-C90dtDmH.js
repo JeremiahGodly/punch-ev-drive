@@ -1,7 +1,7 @@
 function e(e){return Number.isFinite(e)?e:0}function t(t){let n=t&&t.ui?t.ui:null;if(!n)return{update(){},dispose(){}};let r=!1,i=0,a=0,o=.25,s=new Float32Array(240),c=0,l=0,u=``,d=``,f=``,p=``,m=``,h=``,g=``,_=document.createElement(`style`);_.textContent=`
     .ev-trip-panel {
       position: fixed;
-      top: calc(14px + env(safe-area-inset-top, 0px));
+      top: calc(176px + env(safe-area-inset-top, 0px));
       right: calc(14px + env(safe-area-inset-right, 0px));
       width: 268px;
       padding: 12px 14px 10px;
@@ -15,6 +15,11 @@ function e(e){return Number.isFinite(e)?e:0}function t(t){let n=t&&t.ui?t.ui:nul
       pointer-events: auto;
       z-index: 30;
       display: none;
+    }
+    body.offroad .ev-trip-panel {
+      right: auto;
+      left: calc(14px + env(safe-area-inset-left, 0px));
+      top: calc(256px + env(safe-area-inset-top, 0px));
     }
     .ev-trip-head {
       display: flex;
